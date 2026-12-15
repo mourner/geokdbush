@@ -31,10 +31,11 @@ const rad = Math.PI / 180;
  * @param {(item: number) => boolean} [predicate] A function to filter the results
  */
 export function around(index, lng, lat, maxResults = Infinity, maxDistance = Infinity, predicate) {
+    if (maxResults === 0) return [];
+
     let maxHaverSinDist = 1;
     const result = [];
 
-    if (maxResults === undefined) maxResults = Infinity;
     if (maxDistance !== undefined) maxHaverSinDist = haverSin(maxDistance / earthRadius);
 
     /**

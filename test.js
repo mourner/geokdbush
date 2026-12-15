@@ -14,6 +14,11 @@ test('performs search according to maxResults', () => {
     assert.equal(points.map(id => cities[id].name).join(', '), 'Mission Canyon, Santa Barbara, Montecito, Summerland, Goleta');
 });
 
+test('a zero result limit skips the filter', () => {
+    const points = geokdbush.around(index, 0, 0, 0, Infinity, () => assert.fail('unexpected filter call'));
+    assert.deepEqual(points, []);
+});
+
 test('performs search within maxDistance', () => {
     const points = geokdbush.around(index, 30.5, 50.5, Infinity, 20);
 
