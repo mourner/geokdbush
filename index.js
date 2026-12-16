@@ -31,11 +31,12 @@ const rad = Math.PI / 180;
  * @param {(item: number) => boolean} [predicate] A function to filter the results
  */
 export function around(index, lng, lat, maxResults = Infinity, maxDistance = Infinity, predicate) {
-    let maxHaverSinDist = 1;
+    let maxHaverSinDist = Infinity;
     const result = [];
 
     if (maxResults === undefined) maxResults = Infinity;
-    if (maxDistance !== undefined) maxHaverSinDist = haverSin(maxDistance / earthRadius);
+    // Past the antipode the haversine decreases, but the radius still covers the globe.
+    if (maxDistance < Math.PI * earthRadius) maxHaverSinDist = haverSin(maxDistance / earthRadius);
 
     /**
      * a distance-sorted priority queue that will contain both points and kd-tree nodes

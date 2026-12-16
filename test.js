@@ -21,6 +21,19 @@ test('performs search within maxDistance', () => {
         'Kyiv, Vyshhorod, Pohreby, Kotsyubyns’ke, Horenka, Sofiyivska Borschagivka, Novi Petrivtsi, Vyshneve, Kriukivschina, Irpin, Hostomel, Chabany, Khotiv, Pukhivka');
 });
 
+test('a radius beyond the antipode includes the whole globe', () => {
+    const points = new KDBush(3);
+    points.add(0, 0);
+    points.add(90, 0);
+    points.add(180, 0);
+    points.finish();
+
+    const halfCircumference = Math.PI * 6371;
+    assert.deepEqual(geokdbush.around(points, 0, 0, Infinity, halfCircumference - 1), [0, 1]);
+    assert.deepEqual(geokdbush.around(points, 0, 0, Infinity, halfCircumference), [0, 1, 2]);
+    assert.deepEqual(geokdbush.around(points, 0, 0, Infinity, 2 * halfCircumference), [0, 1, 2]);
+});
+
 test('performs search using filter function', () => {
     const points = geokdbush.around(index, 30.5, 50.5, 10, Infinity, id => cities[id].population > 200000 && cities[id].country === 'UA');
 
