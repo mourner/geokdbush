@@ -221,7 +221,7 @@ function haverSinDist(lng1, lat1, lng2, lat2, cosLat1) {
  */
 export function distance(lng1, lat1, lng2, lat2) {
     const h = haverSinDist(lng1, lat1, lng2, lat2, Math.cos(lat1 * rad));
-    return 2 * earthRadius * Math.asin(Math.sqrt(h));
+    return 2 * earthRadius * Math.asin(Math.sqrt(Math.min(1, h)));
 }
 
 
