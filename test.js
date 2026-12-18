@@ -51,3 +51,9 @@ test('performs exhaustive search in correct order', () => {
 test('calculates great circle distance', () => {
     assert.equal(10131.7396, Math.round(1e4 * geokdbush.distance(30.5, 50.5, -119.7, 34.4)) / 1e4);
 });
+
+test('calculates distance for antipodal and near-antipodal points without NaN', () => {
+    const halfCircumference = Math.PI * 6371;
+    assert.ok(Math.abs(geokdbush.distance(0, 61, 180, -60.999999999993) - halfCircumference) < 1e-3);
+    assert.ok(Math.abs(geokdbush.distance(0, 8, 180, -8) - halfCircumference) < 1e-3);
+});
