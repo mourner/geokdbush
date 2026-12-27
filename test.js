@@ -14,6 +14,17 @@ test('performs search according to maxResults', () => {
     assert.equal(points.map(id => cities[id].name).join(', '), 'Mission Canyon, Santa Barbara, Montecito, Summerland, Goleta');
 });
 
+test('finds the same neighbors across wrapped map copies', () => {
+    const points = new KDBush(7, 2);
+    for (const lon of [-170, -135, -60, 0, 40, 90, 130]) points.add(lon, 0);
+    points.finish();
+
+    for (const lon of [40, 400, -320, 760]) {
+        assert.deepEqual(geokdbush.around(points, lon, 0, 1), [4]);
+        assert.deepEqual(geokdbush.around(points, lon, 0, Infinity, 1), [4]);
+    }
+});
+
 test('performs search within maxDistance', () => {
     const points = geokdbush.around(index, 30.5, 50.5, Infinity, 20);
 
