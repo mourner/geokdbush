@@ -31,6 +31,13 @@ const rad = Math.PI / 180;
  * @param {(item: number) => boolean} [predicate] A function to filter the results
  */
 export function around(index, lng, lat, maxResults = Infinity, maxDistance = Infinity, predicate) {
+    // Compare wrapped query longitudes with the tree's [-180, 180] bounds.
+    if (lng < -180 || lng > 180) {
+        lng %= 360;
+        if (lng > 180) lng -= 360;
+        if (lng < -180) lng += 360;
+    }
+
     let maxHaverSinDist = 1;
     const result = [];
 
